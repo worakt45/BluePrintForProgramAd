@@ -1,0 +1,736 @@
+import React, { useState } from 'react';
+import { DollarSign, Shield, AlertTriangle, Settings, FileText, ChevronDown, ChevronUp, CheckCircle, XCircle, AlertCircle, Users, TrendingUp, Lock, Eye, Scale, Building } from 'lucide-react';
+
+const RevenueBlueprintWebpage = () => {
+  const [expandedSections, setExpandedSections] = useState({});
+
+  const toggleSection = (id) => {
+    setExpandedSections(prev => ({
+      ...prev,
+      [id]: !prev[id]
+    }));
+  };
+
+  const SectionHeader = ({ icon: Icon, title, subtitle }) => (
+    <div className="flex items-start gap-4 mb-6">
+      <div className="bg-blue-600 p-3 rounded-lg">
+        <Icon className="w-6 h-6 text-white" />
+      </div>
+      <div>
+        <h2 className="text-2xl font-bold text-gray-800">{title}</h2>
+        {subtitle && <p className="text-gray-600 mt-1">{subtitle}</p>}
+      </div>
+    </div>
+  );
+
+  const Badge = ({ type, children }) => {
+    const colors = {
+      safe: 'bg-green-100 text-green-800 border-green-300',
+      warning: 'bg-yellow-100 text-yellow-800 border-yellow-300',
+      danger: 'bg-red-100 text-red-800 border-red-300',
+      info: 'bg-blue-100 text-blue-800 border-blue-300'
+    };
+    return (
+      <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${colors[type]}`}>
+        {children}
+      </span>
+    );
+  };
+
+  const ExpandableCard = ({ id, title, children, badge }) => (
+    <div className="bg-white border border-gray-200 rounded-lg overflow-hidden mb-4">
+      <button
+        onClick={() => toggleSection(id)}
+        className="w-full px-6 py-4 flex items-center justify-between hover:bg-gray-50 transition"
+      >
+        <div className="flex items-center gap-3">
+          <span className="font-semibold text-gray-800">{title}</span>
+          {badge && <Badge type={badge.type}>{badge.text}</Badge>}
+        </div>
+        {expandedSections[id] ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
+      </button>
+      {expandedSections[id] && (
+        <div className="px-6 pb-4 border-t border-gray-100">
+          {children}
+        </div>
+      )}
+    </div>
+  );
+
+  return (
+    <div className="min-h-screen bg-gray-50">
+      {/* Header */}
+      <div className="bg-gradient-to-r from-blue-600 to-blue-800 text-white py-12">
+        <div className="max-w-6xl mx-auto px-6">
+          <h1 className="text-4xl font-bold mb-4">Blueprint เชิงพาณิชย์</h1>
+          <p className="text-xl text-blue-100">ระบบหารายได้แบบโฆษณา + สมาชิก ที่ถูกกฎหมายและใช้งานได้จริง</p>
+        </div>
+      </div>
+
+      {/* Summary Box */}
+      <div className="max-w-6xl mx-auto px-6 -mt-8">
+        <div className="bg-white rounded-lg shadow-lg p-6 border-l-4 border-blue-600">
+          <h3 className="text-lg font-bold text-gray-800 mb-3">สรุปสำหรับผู้บริหาร</h3>
+          <div className="grid md:grid-cols-3 gap-4">
+            <div className="flex items-start gap-3">
+              <CheckCircle className="w-5 h-5 text-green-600 mt-1 flex-shrink-0" />
+              <div>
+                <p className="font-semibold text-gray-800">ถูกกฎหมาย 100%</p>
+                <p className="text-sm text-gray-600">ปฏิบัติตามกฎหมายทุกข้อ</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <TrendingUp className="w-5 h-5 text-blue-600 mt-1 flex-shrink-0" />
+              <div>
+                <p className="font-semibold text-gray-800">ขยายธุรกิจได้</p>
+                <p className="text-sm text-gray-600">โครงสร้างรองรับการเติบโต</p>
+              </div>
+            </div>
+            <div className="flex items-start gap-3">
+              <Shield className="w-5 h-5 text-green-600 mt-1 flex-shrink-0" />
+              <div>
+                <p className="font-semibold text-gray-800">ความเสี่ยงต่ำ</p>
+                <p className="text-sm text-gray-600">ป้องกันครบทุกมิติ</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-6xl mx-auto px-6 py-12">
+        
+        {/* Section 1: Revenue Model */}
+        <section className="mb-16">
+          <SectionHeader 
+            icon={DollarSign} 
+            title="1. โครงสร้างรายได้" 
+            subtitle="Revenue Model ที่สมดุลและสร้างรายได้ยั่งยืน"
+          />
+
+          {/* Revenue Structure Diagram */}
+          <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h3 className="text-lg font-bold text-gray-800 mb-4">แผนภาพโครงสร้างรายได้</h3>
+            <div className="grid md:grid-cols-2 gap-6">
+              <div className="border-2 border-blue-200 rounded-lg p-6 bg-blue-50">
+                <div className="flex items-center gap-2 mb-4">
+                  <Eye className="w-5 h-5 text-blue-600" />
+                  <h4 className="font-bold text-blue-900">รายได้จากโฆษณา</h4>
+                </div>
+                <div className="space-y-3">
+                  <div className="bg-white p-3 rounded border border-blue-200">
+                    <p className="font-semibold text-sm">CPM (Cost per Mille)</p>
+                    <p className="text-xs text-gray-600">เหมาะกับ Traffic สูง</p>
+                  </div>
+                  <div className="bg-white p-3 rounded border border-blue-200">
+                    <p className="font-semibold text-sm">CPC (Cost per Click)</p>
+                    <p className="text-xs text-gray-600">จ่ายเมื่อมีการคลิก</p>
+                  </div>
+                  <div className="bg-white p-3 rounded border border-blue-200">
+                    <p className="font-semibold text-sm">CPA (Cost per Action)</p>
+                    <p className="text-xs text-gray-600">จ่ายเมื่อเกิด Conversion</p>
+                  </div>
+                  <div className="bg-white p-3 rounded border border-blue-200">
+                    <p className="font-semibold text-sm">Native Ads / Sponsored</p>
+                    <p className="text-xs text-gray-600">โฆษณาในรูปแบบเนื้อหา</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="border-2 border-green-200 rounded-lg p-6 bg-green-50">
+                <div className="flex items-center gap-2 mb-4">
+                  <Users className="w-5 h-5 text-green-600" />
+                  <h4 className="font-bold text-green-900">รายได้จากสมาชิก</h4>
+                </div>
+                <div className="space-y-3">
+                  <div className="bg-white p-3 rounded border border-green-200">
+                    <p className="font-semibold text-sm">Free Tier</p>
+                    <p className="text-xs text-gray-600">มีโฆษณา + ฟังก์ชันพื้นฐาน</p>
+                  </div>
+                  <div className="bg-white p-3 rounded border border-green-200">
+                    <p className="font-semibold text-sm">Paid Tier</p>
+                    <p className="text-xs text-gray-600">ไม่มีโฆษณา + ฟีเจอร์เพิ่ม</p>
+                  </div>
+                  <div className="bg-white p-3 rounded border border-green-200">
+                    <p className="font-semibold text-sm">Tiered Pricing</p>
+                    <p className="text-xs text-gray-600">แบ่งระดับตามการใช้งาน</p>
+                  </div>
+                  <div className="bg-white p-3 rounded border border-green-200">
+                    <p className="font-semibold text-sm">Trial Period</p>
+                    <p className="text-xs text-gray-600">ทดลองใช้ก่อนตัดสินใจ</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Free vs Paid Comparison */}
+          <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h3 className="text-lg font-bold text-gray-800 mb-4">ตารางเปรียบเทียบ Free vs Paid</h3>
+            <div className="overflow-x-auto">
+              <table className="w-full">
+                <thead>
+                  <tr className="border-b-2 border-gray-200">
+                    <th className="text-left py-3 px-4 font-semibold text-gray-700">ฟีเจอร์</th>
+                    <th className="text-center py-3 px-4 font-semibold text-gray-700">Free Tier</th>
+                    <th className="text-center py-3 px-4 font-semibold text-blue-700">Paid Tier</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-gray-100">
+                    <td className="py-3 px-4">โฆษณา</td>
+                    <td className="text-center py-3 px-4">
+                      <span className="inline-flex items-center gap-1 text-yellow-600">
+                        <AlertCircle className="w-4 h-4" /> มี
+                      </span>
+                    </td>
+                    <td className="text-center py-3 px-4">
+                      <span className="inline-flex items-center gap-1 text-green-600">
+                        <CheckCircle className="w-4 h-4" /> ไม่มี
+                      </span>
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-100">
+                    <td className="py-3 px-4">ฟังก์ชันพื้นฐาน</td>
+                    <td className="text-center py-3 px-4">
+                      <CheckCircle className="w-5 h-5 text-green-600 mx-auto" />
+                    </td>
+                    <td className="text-center py-3 px-4">
+                      <CheckCircle className="w-5 h-5 text-green-600 mx-auto" />
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-100">
+                    <td className="py-3 px-4">ฟีเจอร์ขั้นสูง</td>
+                    <td className="text-center py-3 px-4">
+                      <XCircle className="w-5 h-5 text-gray-300 mx-auto" />
+                    </td>
+                    <td className="text-center py-3 px-4">
+                      <CheckCircle className="w-5 h-5 text-green-600 mx-auto" />
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-100">
+                    <td className="py-3 px-4">การสนับสนุนลูกค้า</td>
+                    <td className="text-center py-3 px-4 text-gray-600">Email</td>
+                    <td className="text-center py-3 px-4 text-blue-600 font-semibold">Priority</td>
+                  </tr>
+                  <tr className="border-b border-gray-100">
+                    <td className="py-3 px-4">ราคา</td>
+                    <td className="text-center py-3 px-4 font-bold text-gray-700">ฟรี</td>
+                    <td className="text-center py-3 px-4 font-bold text-blue-700">฿ 299/เดือน</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {/* Expandable Details */}
+          <ExpandableCard id="ad-policy" title="Advertising Policy ที่ต้องมี" badge={{ type: 'danger', text: 'บังคับ' }}>
+            <div className="mt-4 space-y-3">
+              <div className="bg-gray-50 p-4 rounded border-l-4 border-blue-600">
+                <p className="font-semibold text-gray-800 mb-2">ต้องระบุ:</p>
+                <ul className="space-y-1 text-sm text-gray-700">
+                  <li>• ประเภทโฆษณาที่รับ/ไม่รับ</li>
+                  <li>• สิ่งต้องห้าม (ผิดกฎหมาย, หลอกลวง, เกินจริง)</li>
+                  <li>• สิทธิในการปฏิเสธหรือถอดโฆษณา</li>
+                  <li>• กระบวนการตรวจสอบโฆษณา</li>
+                </ul>
+              </div>
+            </div>
+          </ExpandableCard>
+
+          <ExpandableCard id="subscription-terms" title="เงื่อนไขระบบสมาชิก" badge={{ type: 'danger', text: 'บังคับ' }}>
+            <div className="mt-4 space-y-3">
+              <div className="bg-yellow-50 border border-yellow-200 p-4 rounded">
+                <p className="font-semibold text-gray-800 mb-2">ข้อกำหนดสำคัญ:</p>
+                <ul className="space-y-1 text-sm text-gray-700">
+                  <li>• แสดงราคาเต็มก่อนสมัคร</li>
+                  <li>• ระบุรอบการตัดเงินชัดเจน</li>
+                  <li>• วิธีเลิกสมาชิกต้องง่าย (One-click cancel)</li>
+                  <li>• นโยบายคืนเงิน (ถ้ามี) ต้องระบุชัด</li>
+                  <li>• ห้ามใช้ Dark Pattern หลอกลวง</li>
+                </ul>
+              </div>
+            </div>
+          </ExpandableCard>
+        </section>
+
+        {/* Section 2: Legal & Compliance */}
+        <section className="mb-16">
+          <SectionHeader 
+            icon={Scale} 
+            title="2. กฎหมายและข้อบังคับ" 
+            subtitle="Legal Compliance ที่ต้องปฏิบัติตาม"
+          />
+
+          {/* Legal Compliance Checklist */}
+          <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h3 className="text-lg font-bold text-gray-800 mb-4">Legal Compliance Checklist</h3>
+            <div className="space-y-3">
+              {[
+                { text: 'กฎหมายโฆษณาและคุ้มครองผู้บริโภค', status: 'safe', detail: 'ห้ามโฆษณาเกินจริง, หลอกลวง, ปกปิดข้อมูล' },
+                { text: 'PDPA / GDPR - กฎหมายข้อมูลส่วนบุคคล', status: 'safe', detail: 'ขอความยินยอม, เก็บข้อมูลเท่าที่จำเป็น' },
+                { text: 'Sponsored Content Disclosure', status: 'warning', detail: 'ต้องระบุคำว่า "โฆษณา" หรือ "Sponsored" ชัดเจน' },
+                { text: 'สัญญาสมาชิกและ Terms of Service', status: 'safe', detail: 'เงื่อนไขยกเลิกที่ไม่เอาเปรียบ' },
+                { text: 'Cookie Policy และ Tracking', status: 'warning', detail: 'แจ้งและขอความยินยอมก่อนใช้ Cookie' }
+              ].map((item, idx) => (
+                <div key={idx} className="flex items-start gap-3 p-3 bg-gray-50 rounded">
+                  <CheckCircle className={`w-5 h-5 mt-0.5 flex-shrink-0 ${item.status === 'safe' ? 'text-green-600' : 'text-yellow-600'}`} />
+                  <div className="flex-1">
+                    <p className="font-semibold text-gray-800">{item.text}</p>
+                    <p className="text-sm text-gray-600 mt-1">{item.detail}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <ExpandableCard id="pdpa-requirements" title="ข้อกำหนด PDPA / GDPR" badge={{ type: 'danger', text: 'สำคัญมาก' }}>
+            <div className="mt-4 grid md:grid-cols-2 gap-4">
+              <div className="bg-blue-50 p-4 rounded border border-blue-200">
+                <p className="font-semibold text-blue-900 mb-2">หลักการที่ต้องปฏิบัติ:</p>
+                <ul className="space-y-1 text-sm text-gray-700">
+                  <li>• Data Minimization - เก็บข้อมูลเท่าที่จำเป็น</li>
+                  <li>• แจ้งวัตถุประสงค์ก่อนเก็บข้อมูล</li>
+                  <li>• ขอความยินยอมสำหรับ Personalized Ads</li>
+                  <li>• ขอความยินยอมสำหรับ Tracking / Cookies</li>
+                </ul>
+              </div>
+              <div className="bg-green-50 p-4 rounded border border-green-200">
+                <p className="font-semibold text-green-900 mb-2">สิทธิของผู้ใช้:</p>
+                <ul className="space-y-1 text-sm text-gray-700">
+                  <li>• ถอนความยินยอมได้ตลอดเวลา</li>
+                  <li>• ขอเข้าถึงข้อมูลของตนเอง</li>
+                  <li>• ขอลบข้อมูลส่วนบุคคล</li>
+                  <li>• ขอแก้ไขข้อมูลที่ไม่ถูกต้อง</li>
+                </ul>
+              </div>
+            </div>
+          </ExpandableCard>
+
+          <ExpandableCard id="privacy-policy-example" title="ตัวอย่างข้อความ Privacy Policy" badge={{ type: 'info', text: 'ตัวอย่าง' }}>
+            <div className="mt-4 bg-gray-900 text-gray-100 p-4 rounded font-mono text-xs overflow-x-auto">
+              <p className="text-green-400 mb-2">// Privacy Policy - ส่วนการใช้ข้อมูลเพื่อโฆษณา</p>
+              <p className="mb-2">"เราใช้ข้อมูลของคุณเพื่อแสดงโฆษณาที่เหมาะสม ดังนี้:</p>
+              <p className="mb-1 pl-4">• ข้อมูลที่ใช้: พฤติกรรมการเข้าชม, ความสนใจ, ข้อมูลประชากร</p>
+              <p className="mb-1 pl-4">• วิธีใช้: วิเคราะห์เพื่อแสดงโฆษณาที่ตรงกับความสนใจ</p>
+              <p className="mb-1 pl-4">• ส่งต่อให้: Google Ads, Facebook Ads (Ad Network Partners)</p>
+              <p className="mt-2">คุณสามารถปฏิเสธการใช้ข้อมูลเพื่อโฆษณาได้ในหน้า 'การตั้งค่าความเป็นส่วนตัว'"</p>
+            </div>
+          </ExpandableCard>
+        </section>
+
+        {/* Section 3: Risk Management */}
+        <section className="mb-16">
+          <SectionHeader 
+            icon={AlertTriangle} 
+            title="3. ความเสี่ยงและการจัดการ" 
+            subtitle="Risk Assessment & Mitigation Strategies"
+          />
+
+          {/* Risk Matrix */}
+          <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h3 className="text-lg font-bold text-gray-800 mb-4">Risk Matrix - ตารางประเมินความเสี่ยง</h3>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm">
+                <thead>
+                  <tr className="bg-gray-100 border-b-2 border-gray-300">
+                    <th className="text-left py-3 px-4 font-semibold">ประเภทความเสี่ยง</th>
+                    <th className="text-center py-3 px-4 font-semibold">ระดับ</th>
+                    <th className="text-left py-3 px-4 font-semibold">วิธีลดความเสี่ยง</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr className="border-b border-gray-200">
+                    <td className="py-3 px-4">
+                      <p className="font-semibold">โฆษณาผิดกฎหมาย</p>
+                      <p className="text-xs text-gray-600">แพลตฟอร์มมีความรับผิดร่วม</p>
+                    </td>
+                    <td className="text-center py-3 px-4">
+                      <Badge type="danger">สูง</Badge>
+                    </td>
+                    <td className="py-3 px-4">
+                      <p>• Manual Review + Blacklist</p>
+                      <p>• บันทึกหลักฐานการอนุมัติ</p>
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-200">
+                    <td className="py-3 px-4">
+                      <p className="font-semibold">Native Ads ไม่เปิดเผย</p>
+                      <p className="text-xs text-gray-600">เสี่ยงโดนร้องเรียน</p>
+                    </td>
+                    <td className="text-center py-3 px-4">
+                      <Badge type="warning">กลาง</Badge>
+                    </td>
+                    <td className="py-3 px-4">
+                      <p>• บังคับแสดง "โฆษณา" Badge</p>
+                      <p>• ตรวจสอบ Automated</p>
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-200">
+                    <td className="py-3 px-4">
+                      <p className="font-semibold">เก็บข้อมูลเกินจำเป็น</p>
+                      <p className="text-xs text-gray-600">ละเมิด PDPA</p>
+                    </td>
+                    <td className="text-center py-3 px-4">
+                      <Badge type="danger">สูง</Badge>
+                    </td>
+                    <td className="py-3 px-4">
+                      <p>• Consent Management Platform</p>
+                      <p>• Data Access Control + Log</p>
+                    </td>
+                  </tr>
+                  <tr className="border-b border-gray-200">
+                    <td className="py-3 px-4">
+                      <p className="font-semibold">ยกเลิกสมาชิกยาก</p>
+                      <p className="text-xs text-gray-600">Dark Pattern</p>
+                    </td>
+                    <td className="text-center py-3 px-4">
+                      <Badge type="warning">กลาง</Badge>
+                    </td>
+                    <td className="py-3 px-4">
+                      <p>• One-click cancel mechanism</p>
+                      <p>• แสดงราคาเต็มทุกครั้ง</p>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-4">
+            <div className="bg-red-50 border-l-4 border-red-600 p-4 rounded">
+              <div className="flex items-center gap-2 mb-2">
+                <XCircle className="w-5 h-5 text-red-600" />
+                <h4 className="font-bold text-red-900">ความเสี่ยงสูง</h4>
+              </div>
+              <p className="text-sm text-gray-700">ต้องจัดการทันที มีผลกระทบร้ายแรง</p>
+            </div>
+            <div className="bg-yellow-50 border-l-4 border-yellow-600 p-4 rounded">
+              <div className="flex items-center gap-2 mb-2">
+                <AlertCircle className="w-5 h-5 text-yellow-600" />
+                <h4 className="font-bold text-yellow-900">ความเสี่ยงกลาง</h4>
+              </div>
+              <p className="text-sm text-gray-700">ต้องมีมาตรการป้องกันที่ชัดเจน</p>
+            </div>
+            <div className="bg-green-50 border-l-4 border-green-600 p-4 rounded">
+              <div className="flex items-center gap-2 mb-2">
+                <CheckCircle className="w-5 h-5 text-green-600" />
+                <h4 className="font-bold text-green-900">ความเสี่ยงต่ำ</h4>
+              </div>
+              <p className="text-sm text-gray-700">ควบคุมได้ด้วยกระบวนการมาตรฐาน</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 4: Operational Structure */}
+        <section className="mb-16">
+          <SectionHeader 
+            icon={Settings} 
+            title="4. โครงสร้างการดำเนินงาน" 
+            subtitle="Operational Framework สำหรับนำไปใช้จริง"
+          />
+
+          <div className="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h3 className="text-lg font-bold text-gray-800 mb-4">ขั้นตอนการนำไปใช้งาน</h3>
+            <div className="space-y-4">
+              {[
+                { step: 1, title: 'ออกแบบ Revenue Model', desc: 'กำหนดโครงสร้างรายได้และราคา', color: 'blue' },
+                { step: 2, title: 'จัดทำ Policy ครบชุด', desc: 'Privacy Policy, Terms of Service, Advertising Policy', color: 'green' },
+                { step: 3, title: 'สร้างระบบ Consent & Subscription', desc: 'ระบบขอความยินยอมและการจัดการสมาชิก', color: 'purple' },
+                { step: 4, title: 'ทดสอบ Legal Compliance', desc: 'ตรวจสอบความถูกต้องตามกฎหมาย', color: 'yellow' },
+                { step: 5, title: 'เปิดใช้งานเชิงพาณิชย์', desc: 'Launch และเริ่มดำเนินธุรกิจ', color: 'blue' }
+              ].map((item) => (
+                <div key={item.step} className="flex gap-4">
+                  <div className={`flex-shrink-0 w-10 h-10 rounded-full bg-${item.color}-600 text-white flex items-center justify-center font-bold`}>
+                    {item.step}
+                  </div>
+                  <div className="flex-1">
+                    <p className="font-semibold text-gray-800">{item.title}</p>
+                    <p className="text-sm text-gray-600">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid md:grid-cols-2 gap-6 mb-6">
+            <div className="bg-white rounded-lg shadow-md p-6">
+              <h3 className="text-lg font-bold text-gray-800 mb-4">Policy ที่ต้องมี (บังคับ)</h3>
+              <div className="space-y-3">
+                {[
+                  { name: 'Privacy Policy', icon: Lock, required: true },
+                  { name: 'Terms of Service', icon: FileText, required: true },
+                  { name: 'Advertising Policy', icon: Eye, required: true },
+                  { name: 'Cookie Policy', icon: Settings, required: true }
+                ].map((policy, idx) => (
+                  <div key={idx} className="flex items-center gap-3 p-3 bg-gray-50 rounded border border-gray-200">
+                    <policy.icon className="w-5 h-5 text-blue-600" />
+                    <span className="flex-1 font-semibold text-gray-800">{policy.name}</span>
+                    <Badge type="danger">บังคับ</Badge>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="bg-white rounded-lg shadow-md p-6">
+              <h3 className="text-lg font-bold text-gray-800 mb-4">การตรวจสอบโฆษณา</h3>
+              <div className="space-y-3">
+                <div className="flex items-start gap-3 p-3 bg-blue-50 rounded">
+                  <CheckCircle className="w-5 h-5 text-blue-600 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-gray-800">Pre-approval Process</p>
+                    <p className="text-sm text-gray-600">ตรวจสอบก่อนเผยแพร่</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 p-3 bg-green-50 rounded">
+                  <AlertCircle className="w-5 h-5 text-green-600 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-gray-800">ระบบรับแจ้งร้องเรียน</p>
+                    <p className="text-sm text-gray-600">ให้ผู้ใช้แจ้งโฆษณาที่ไม่เหมาะสม</p>
+                  </div>
+                </div>
+                <div className="flex items-start gap-3 p-3 bg-red-50 rounded">
+                  <XCircle className="w-5 h-5 text-red-600 mt-0.5" />
+                  <div>
+                    <p className="font-semibold text-gray-800">สิทธิถอดโฆษณาทันที</p>
+                    <p className="text-sm text-gray-600">หากพบการละเมิด</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section 5: Legal Protection */}
+        <section className="mb-16">
+          <SectionHeader 
+            icon={Shield} 
+            title="5. แนวทางป้องกันเชิงโครงสร้าง" 
+            subtitle="Legal Protection Strategies ที่ถูกกฎหมาย 100%"
+          />
+
+          <div className="bg-gradient-to-r from-blue-50 to-blue-100 border-l-4 border-blue-600 p-6 rounded-lg mb-6">
+            <div className="flex items-start gap-3">
+              <Shield className="w-6 h-6 text-blue-600 mt-1 flex-shrink-0" />
+              <div>
+                <h3 className="font-bold text-gray-800 mb-2">หลักการสำคัญ</h3>
+                <p className="text-gray-700">
+                  แนวทางป้องกันทั้งหมดเป็น <span className="font-bold">การป้องกันเชิงโครงสร้าง</span> ที่ถูกกฎหมาย 
+                  ไม่ใช่การหลบเลี่ยง แต่เป็นการจัดการความเสี่ยงอย่างมืออาชีพ
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <ExpandableCard id="contractual-protection" title="1. การป้องกันเชิงสัญญา (Contractual Shielding)" badge={{ type: 'safe', text: 'ถูกกฎหมาย' }}>
+            <div className="mt-4 space-y-4">
+              <div className="bg-gray-50 p-4 rounded">
+                <h4 className="font-semibold text-gray-800 mb-2">จำกัดความรับผิด (Limitation of Liability)</h4>
+                <ul className="space-y-1 text-sm text-gray-700 ml-4">
+                  <li>• ระบุเพดานความรับผิดชัดเจน</li>
+                  <li>• ตัดความรับผิดทางอ้อม (Indirect / Consequential Damage)</li>
+                  <li>• ใช้ได้ตามกฎหมาย หากไม่ขัดต่อความสงบเรียบร้อย</li>
+                </ul>
+                <div className="mt-3 bg-white p-3 rounded border border-gray-200">
+                  <p className="text-xs text-gray-600 mb-1">ผลลัพธ์:</p>
+                  <p className="text-sm text-gray-800">ต่อให้แพ้คดี → ความเสียหายถูกจำกัด, ศาลมักยึดตามสัญญา</p>
+                </div>
+              </div>
+
+              <div className="bg-blue-50 p-4 rounded border border-blue-200">
+                <h4 className="font-semibold text-gray-800 mb-2">การโอนความรับผิดไปยังผู้ลงโฆษณา</h4>
+                <ul className="space-y-1 text-sm text-gray-700 ml-4">
+                  <li>• ผู้ลงโฆษณารับรองว่าเนื้อหาถูกกฎหมาย</li>
+                  <li>• ไม่ละเมิดสิทธิบุคคลที่สาม</li>
+                  <li>• มี Indemnification Clause</li>
+                </ul>
+                <div className="mt-3 bg-white p-3 rounded border border-blue-300">
+                  <p className="text-xs text-gray-600 mb-1">ผลลัพธ์:</p>
+                  <p className="text-sm text-gray-800">แพลตฟอร์มไม่ใช่ "ผู้กระทำหลัก" → ความรับผิดตกกับผู้โฆษณา</p>
+                </div>
+              </div>
+            </div>
+          </ExpandableCard>
+
+          <ExpandableCard id="role-positioning" title="2. การวางตัวเชิงบทบาท (Legal Role Positioning)" badge={{ type: 'safe', text: 'ถูกกฎหมาย' }}>
+            <div className="mt-4 space-y-4">
+              <div className="bg-green-50 p-4 rounded border border-green-200">
+                <h4 className="font-semibold text-gray-800 mb-2">วางตัวเป็น "ตัวกลาง" ไม่ใช่ "ผู้เผยแพร่"</h4>
+                <p className="text-sm text-gray-700 mb-3">Platform ≠ Publisher → เป็น Hosting / Intermediary</p>
+                <div className="bg-white p-3 rounded">
+                  <p className="text-xs font-semibold text-gray-800 mb-2">เงื่อนไขสำคัญ:</p>
+                  <ul className="space-y-1 text-sm text-gray-700 ml-4">
+                    <li>• ไม่มีส่วนร่วมสร้างเนื้อหา</li>
+                    <li>• มีระบบแจ้งลบ (Notice & Takedown)</li>
+                    <li>• ตอบสนองต่อการร้องเรียนอย่างรวดเร็ว</li>
+                  </ul>
+                </div>
+                <div className="mt-3 bg-green-100 p-3 rounded">
+                  <p className="text-xs text-gray-600 mb-1">ผลลัพธ์:</p>
+                  <p className="text-sm text-gray-800 font-semibold">ลดความรับผิดร่วมอย่างมีนัยสำคัญ (ใช้แนวเดียวกับแพลตฟอร์มระดับโลก)</p>
+                </div>
+              </div>
+            </div>
+          </ExpandableCard>
+
+          <ExpandableCard id="process-protection" title="3. การป้องกันเชิงกระบวนการ (Process-based Protection)" badge={{ type: 'safe', text: 'ถูกกฎหมาย' }}>
+            <div className="mt-4 space-y-4">
+              <div className="bg-purple-50 p-4 rounded border border-purple-200">
+                <h4 className="font-semibold text-gray-800 mb-2">มีขั้นตอนตรวจสอบที่ "สมเหตุสมผล"</h4>
+                <p className="text-sm text-gray-700 mb-3">ไม่ต้องสมบูรณ์แบบ แต่ต้องพิสูจน์ได้ว่า:</p>
+                <div className="grid md:grid-cols-3 gap-3">
+                  <div className="bg-white p-3 rounded text-center">
+                    <FileText className="w-6 h-6 text-purple-600 mx-auto mb-2" />
+                    <p className="text-sm font-semibold">มี Policy</p>
+                  </div>
+                  <div className="bg-white p-3 rounded text-center">
+                    <Settings className="w-6 h-6 text-purple-600 mx-auto mb-2" />
+                    <p className="text-sm font-semibold">มีขั้นตอน</p>
+                  </div>
+                  <div className="bg-white p-3 rounded text-center">
+                    <FileText className="w-6 h-6 text-purple-600 mx-auto mb-2" />
+                    <p className="text-sm font-semibold">มีบันทึก</p>
+                  </div>
+                </div>
+                <div className="mt-3 bg-purple-100 p-3 rounded">
+                  <p className="text-xs text-gray-600 mb-1">ผลลัพธ์:</p>
+                  <p className="text-sm text-gray-800">กฎหมายมองว่า "ใช้ความระมัดระวังตามสมควร" → ลดโทษแม้เกิดปัญหา</p>
+                </div>
+              </div>
+
+              <div className="bg-yellow-50 p-4 rounded border border-yellow-200">
+                <h4 className="font-semibold text-gray-800 mb-2">การบันทึกหลักฐานทุกขั้น (Audit Trail)</h4>
+                <div className="grid md:grid-cols-3 gap-3 mt-3">
+                  <div className="bg-white p-3 rounded">
+                    <p className="text-sm font-semibold text-gray-800">Consent Log</p>
+                    <p className="text-xs text-gray-600">บันทึกความยินยอม</p>
+                  </div>
+                  <div className="bg-white p-3 rounded">
+                    <p className="text-sm font-semibold text-gray-800">Ad Approval Log</p>
+                    <p className="text-xs text-gray-600">บันทึกการอนุมัติ</p>
+                  </div>
+                  <div className="bg-white p-3 rounded">
+                    <p className="text-sm font-semibold text-gray-800">Policy Versioning</p>
+                    <p className="text-xs text-gray-600">เวอร์ชัน Policy</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ExpandableCard>
+
+          <ExpandableCard id="consent-architecture" title="4. การป้องกันเชิงความยินยอม (Consent Architecture)" badge={{ type: 'safe', text: 'ถูกกฎหมาย' }}>
+            <div className="mt-4">
+              <div className="bg-indigo-50 p-4 rounded border border-indigo-200">
+                <h4 className="font-semibold text-gray-800 mb-3">ออกแบบ Consent ให้แข็งแรง</h4>
+                <div className="space-y-3">
+                  <div className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-indigo-600 mt-0.5" />
+                    <div>
+                      <p className="font-semibold text-gray-800">แยกวัตถุประสงค์ชัด</p>
+                      <p className="text-sm text-gray-600">แยก consent สำหรับโฆษณา, analytics, marketing</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-indigo-600 mt-0.5" />
+                    <div>
+                      <p className="font-semibold text-gray-800">ไม่บังคับรวม</p>
+                      <p className="text-sm text-gray-600">ผู้ใช้เลือกได้ว่าจะให้ consent อะไรบ้าง</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <CheckCircle className="w-5 h-5 text-indigo-600 mt-0.5" />
+                    <div>
+                      <p className="font-semibold text-gray-800">ถอนง่าย</p>
+                      <p className="text-sm text-gray-600">One-click withdraw consent</p>
+                    </div>
+                  </div>
+                </div>
+                <div className="mt-4 bg-white p-3 rounded border border-indigo-300">
+                  <p className="text-xs text-gray-600 mb-1">ผลลัพธ์:</p>
+                  <p className="text-sm text-gray-800 font-semibold">ผู้ใช้โต้แย้งได้ยาก, หน่วยงานรัฐแทบไม่มีช่องลงโทษ</p>
+                </div>
+              </div>
+            </div>
+          </ExpandableCard>
+
+          <ExpandableCard id="corporate-structure" title="5. การป้องกันเชิงองค์กร (Corporate Structure)" badge={{ type: 'safe', text: 'ถูกกฎหมาย' }}>
+            <div className="mt-4 space-y-4">
+              <div className="bg-teal-50 p-4 rounded border border-teal-200">
+                <h4 className="font-semibold text-gray-800 mb-3">แยกนิติบุคคล (Corporate Layering)</h4>
+                <div className="grid md:grid-cols-3 gap-3">
+                  <div className="bg-white p-4 rounded border-2 border-teal-300">
+                    <Building className="w-6 h-6 text-teal-600 mb-2" />
+                    <p className="font-semibold text-sm">Operating Company</p>
+                    <p className="text-xs text-gray-600">บริษัทดำเนินงาน</p>
+                  </div>
+                  <div className="bg-white p-4 rounded border-2 border-teal-300">
+                    <Lock className="w-6 h-6 text-teal-600 mb-2" />
+                    <p className="font-semibold text-sm">IP Holding</p>
+                    <p className="text-xs text-gray-600">ถือลิขสิทธิ์</p>
+                  </div>
+                  <div className="bg-white p-4 rounded border-2 border-teal-300">
+                    <DollarSign className="w-6 h-6 text-teal-600 mb-2" />
+                    <p className="font-semibold text-sm">Ad Sales Entity</p>
+                    <p className="text-xs text-gray-600">ขายโฆษณา</p>
+                  </div>
+                </div>
+                <div className="mt-3 bg-teal-100 p-3 rounded">
+                  <p className="text-xs text-gray-600 mb-1">ผลลัพธ์:</p>
+                  <p className="text-sm text-gray-800">ความเสียหายไม่ลามทั้งกลุ่ม (เป็นแนวปฏิบัติมาตรฐาน)</p>
+                </div>
+              </div>
+
+              <div className="bg-orange-50 p-4 rounded border border-orange-200">
+                <h4 className="font-semibold text-gray-800 mb-2">ประกันความเสี่ยง</h4>
+                <p className="text-sm text-gray-700 mb-3">ไม่ใช่การหนี แต่เป็นการโอนความเสี่ยง (ใช้จริงในธุรกิจ Commercial-scale)</p>
+                <div className="grid md:grid-cols-3 gap-2">
+                  <div className="bg-white p-2 rounded text-center text-sm">Legal Insurance</div>
+                  <div className="bg-white p-2 rounded text-center text-sm">Cyber Insurance</div>
+                  <div className="bg-white p-2 rounded text-center text-sm">Professional Liability</div>
+                </div>
+              </div>
+            </div>
+          </ExpandableCard>
+        </section>
+
+        {/* Summary Section */}
+        <section className="mb-16">
+          <div className="bg-gradient-to-r from-gray-800 to-gray-900 text-white rounded-lg p-8">
+            <h2 className="text-2xl font-bold mb-4">สรุป Blueprint Outcome</h2>
+            <p className="text-gray-300 mb-6">
+              โครงสร้างนี้สามารถใช้เป็นแผนพัฒนาแพลตฟอร์ม, เอกสารคุยกับนักลงทุน, 
+              และ Framework ให้ทีมกฎหมายและเทคนิคทำงานร่วมกัน
+            </p>
+            <div className="grid md:grid-cols-3 gap-6">
+              <div className="bg-gray-700 p-4 rounded">
+                <CheckCircle className="w-8 h-8 text-green-400 mb-3" />
+                <h3 className="font-bold mb-2">ถูกกฎหมาย</h3>
+                <p className="text-sm text-gray-300">ปฏิบัติตามกฎหมายทุกข้อ ไม่มีช่องโหว่</p>
+              </div>
+              <div className="bg-gray-700 p-4 rounded">
+                <Shield className="w-8 h-8 text-blue-400 mb-3" />
+                <h3 className="font-bold mb-2">ตรวจสอบได้</h3>
+                <p className="text-sm text-gray-300">มีเอกสารและหลักฐานครบถ้วน</p>
+              </div>
+              <div className="bg-gray-700 p-4 rounded">
+                <TrendingUp className="w-8 h-8 text-purple-400 mb-3" />
+                <h3 className="font-bold mb-2">ขยายได้จริง</h3>
+                <p className="text-sm text-gray-300">โครงสร้างรองรับการเติบโตระยะยาว</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      {/* Footer */}
+      <footer className="bg-gray-800 text-gray-300 py-6">
+        <div className="max-w-6xl mx-auto px-6 text-center">
+          <p className="text-sm">Blueprint นี้จัดทำตามหลักกฎหมายที่ใช้บังคับจริง และสามารถนำไปดำเนินธุรกิจได้ทันที</p>
+          <p className="text-xs text-gray-400 mt-2">Commercial-grade • Legal Compliance • Production Ready</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default RevenueBlueprintWebpage
